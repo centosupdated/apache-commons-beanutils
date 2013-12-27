@@ -3,7 +3,7 @@
 
 Name:           apache-%{short_name}
 Version:        1.8.3
-Release:        13%{?dist}
+Release:        14%{?dist}
 Summary:        Java utility methods for accessing and modifying the properties of arbitrary JavaBeans
 License:        ASL 2.0
 URL:            http://commons.apache.org/%{base_name}
@@ -60,6 +60,9 @@ sed -i 's/\r//' *.txt
 %doc LICENSE.txt NOTICE.txt
 
 %changelog
+* Fri Dec 27 2013 Daniel Mach <dmach@redhat.com> - 1.8.3-14
+- Mass rebuild 2013-12-27
+
 * Fri Sep 20 2013 Mikolaj Izdebski <mizdebsk@redhat.com> - 1.8.3-13
 - Add BuildRequires on apache-commons-parent >= 26-7
 - Remove BuildRequires on commons-collections-testframework
