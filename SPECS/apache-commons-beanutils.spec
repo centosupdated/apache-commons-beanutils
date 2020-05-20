@@ -3,12 +3,14 @@
 
 Name:           apache-%{short_name}
 Version:        1.8.3
-Release:        14%{?dist}
+Release:        15%{?dist}
 Summary:        Java utility methods for accessing and modifying the properties of arbitrary JavaBeans
 License:        ASL 2.0
 URL:            http://commons.apache.org/%{base_name}
 BuildArch:      noarch
 Source0:        http://archive.apache.org/dist/commons/%{base_name}/source/%{short_name}-%{version}-src.tar.gz
+
+Patch0:         CVE-2014-0114.patch
 
 BuildRequires:  maven-local
 BuildRequires:  mvn(commons-collections:commons-collections)
@@ -36,6 +38,9 @@ Obsoletes:      jakarta-%{short_name}-javadoc <= 0:1.7.0
 %prep
 %setup -q -n %{short_name}-%{version}-src
 sed -i 's/\r//' *.txt
+find -name '*.java' -exec sed -i 's/\r//' {} +
+
+%patch0 -p1
 
 %pom_remove_plugin :maven-antrun-plugin
 %pom_remove_plugin :maven-assembly-plugin
@@ -60,6 +65,10 @@ sed -i 's/\r//' *.txt
 %doc LICENSE.txt NOTICE.txt
 
 %changelog
+* Fri Dec 20 2019 Marian Koncek <mkoncek@redhat.com> - 1.8.3-15
+- Fix CVE-2014-0114
+- Fix CVE-2019-10086
+
 * Fri Dec 27 2013 Daniel Mach <dmach@redhat.com> - 1.8.3-14
 - Mass rebuild 2013-12-27
 
